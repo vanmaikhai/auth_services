@@ -1,4 +1,4 @@
-@host = s717qokuwe.execute-api.us-east-1.amazonaws.com
+@host = i9a4txw8be.execute-api.us-east-1.amazonaws.com
 
 ### Api sign up
 POST https://{{host}}/signUp HTTP/1.1
