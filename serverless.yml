@@ -6,26 +6,61 @@ service: authService
 provider:
   name: aws
   runtime: nodejs20.x
-  iamRoleStatements: #Grant IAM permissions to Lambda -
+  environment:
+    AWS_REGION: ${env:AWS_REGION}
+    COGNITO_CLIENT_ID: ${env:COGNITO_CLIENT_ID}
+    DYNAMODB_TABLE_NAME: ${env:DYNAMODB_TABLE_NAME}
+  httpApi:
+    cors:
+      allowedOrigins:
+        - "*"
+      allowedHeaders:
+        - Content-Type
+        - Authorization
+      allowedMethods:
+        - POST
+        - OPTIONS
+    throttle:
+      rateLimit: 100
+      burstLimit: 200
+  iamRoleStatements:
     - Effect: Allow
       Action:
         - dynamodb:PutItem
+        - dynamodb:GetItem
+        - dynamodb:UpdateItem
       Resource:
-        - arn:aws:dynamodb:us-east-1:356362278647:table/Users
+        - arn:aws:dynamodb:${env:AWS_REGION}:${env:AWS_ACCOUNT_ID}:table/${env:DYNAMODB_TABLE_NAME}
+        - arn:aws:dynamodb:${env:AWS_REGION}:${env:AWS_ACCOUNT_ID}:table/RateLimitTable
 
 resources:
   Resources:
     UsersTable:
-      Type: AWS::DynamoDB::Table #Defines a dynamodb table resource
+      Type: AWS::DynamoDB::Table
       Properties:
-        TableName: Users #name of the table were users are going to be stored
-        BillingMode: PAY_PER_REQUEST #Automaticaly scales read/write capacity base on usage
+        TableName: ${env:DYNAMODB_TABLE_NAME}
+        BillingMode: PAY_PER_REQUEST
         AttributeDefinitions:
-          - AttributeName: userId #The partition key(unique identifier for each user)
-            AttributeType: S # "s" means String data type
+          - AttributeName: userId
+            AttributeType: S
         KeySchema:
-          - AttributeName: userId #Defines userId as the primary  key
-            KeyType: HASH #HASH indicates its's the  partition key  
+          - AttributeName: userId
+            KeyType: HASH
+    
+    RateLimitTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: RateLimitTable
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: ipAddress
+            AttributeType: S
+        KeySchema:
+          - AttributeName: ipAddress
+            KeyType: HASH
+        TimeToLiveSpecification:
+          AttributeName: ttl
+          Enabled: true  
 
 functions:
   signUp:

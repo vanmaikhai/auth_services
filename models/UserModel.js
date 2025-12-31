@@ -1,11 +1,11 @@
 const {DynamoDBClient, PutItemCommand} =  require('@aws-sdk/client-dynamodb');
 const {v4: uuidv4} = require('uuid');
 
-const TABLE_NAME = "Users"; //DynamoDb table where users will be stored
+const TABLE_NAME = process.env.DYNAMODB_TABLE_NAME;
 //Initialize DynamoDb client with specified AWS Region
 
 const dynamoClient  = new DynamoDBClient({
-    region: 'us-east-1', //AWS region where the Dynamodb table is located
+    region: process.env.AWS_REGION,
 });
 
 //User Model class to represent a user and handle database operations

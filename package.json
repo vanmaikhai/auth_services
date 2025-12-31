@@ -1,6 +1,8 @@
 {
   "scripts": {
-    "prettier": "prettier --config .prettierrc \"./**/*.{ts,tsx,js,scss}\" --write"
+    "prettier": "prettier --config .prettierrc \"./**/*.{ts,tsx,js,scss}\" --write",
+    "prettier:check": "prettier --config .prettierrc \"./**/*.{ts,tsx,js,scss}\" --check",
+    "test": "echo \"No tests specified\" && exit 0"
   },
   "dependencies": {
     "@aws-sdk/client-cognito-identity-provider": "^3.797.0",

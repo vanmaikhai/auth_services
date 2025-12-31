@@ -1,7 +1,7 @@
 const {CognitoIdentityProviderClient,GlobalSignOutCommand} = require("@aws-sdk/client-cognito-identity-provider");
 
 const client = new CognitoIdentityProviderClient({
-    region: 'us-east-1', //Specify your AWS region
+    region: process.env.AWS_REGION,
 });
 
 exports.signOut = async (event)=>{

@@ -1,12 +1,10 @@
 const { CognitoIdentityProviderClient, ConfirmSignUpCommand } = require('@aws-sdk/client-cognito-identity-provider');
 
 const client = new CognitoIdentityProviderClient({
-    region: 'us-east-1', //Specify your AWS region
+    region: process.env.AWS_REGION,
 });
 
-//Define Coginto App Client ID for user pool authention
-
-const CLIENT_ID = '22bvabi6ueb2jn58fhkiuo9063';
+const CLIENT_ID = process.env.COGNITO_CLIENT_ID;
 
 exports.confirmSignUp = async (event) => {
     const { email, confirmationCode } = JSON.parse(event.body);
